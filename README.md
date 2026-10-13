@@ -1,168 +1,62 @@
-# 💻 ENGSE203 – Lab 4.1 – 4.3 : Basic Server & RESTful API
+# Node.js Server Fundamentals — Labs 4.1 – 4.3
 
-จัดทำโดย **นายธาวัน ทิพคุณ**  
-สาขา **วิศวกรรมซอฟต์แวร์** คณะวิศวกรรมศาสตร์  
-มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา (ดอยสะเก็ด)
+**Three progressively larger Node.js labs: a raw `http` server compared with Express, a filterable Food REST API, and a contact/feedback form API with validation, rate limiting and file-based persistence.**
 
----
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
 
-## 📚 ภาพรวม
-Lab ทั้ง 3 นี้เป็นส่วนหนึ่งของรายวิชา **ENGSE203 – Computer Programming for Software Engineers**  
-โดยมีจุดประสงค์เพื่อให้นักศึกษาฝึกการพัฒนา **Web Server และ RESTful API** ด้วย **Node.js + Express**
+> **ENGSE203 Computer Programming for Software Engineers, Labs 4.1–4.3**, RMUTL.
 
-| Lab | หัวข้อ | เนื้อหา |
-|-----|---------|----------|
-| 4.1 | Basic Server | สร้าง HTTP และ Express Server |
-| 4.2 | Food API | พัฒนา REST API พร้อมการค้นหาและกรองข้อมูล |
-| 4.3 | Contact Form API | สร้าง API ฟอร์มติดต่อ + ระบบ feedback ผ่านเว็บ |
+| Lab | Project | Concepts |
+|---|---|---|
+| 4.1 | [`lab-4-1-basic-server`](lab-4-1-basic-server) | Same student API written twice, with Node's `http` module and with Express; [comparison notes](lab-4-1-basic-server/comparison.md) |
+| 4.2 | [`lab-4-2-food-api`](lab-4-2-food-api) | REST resource with search and filters (category, spice level, vegetarian, availability, max price), random item, stats, self-documenting `/api/docs`, request-logging middleware |
+| 4.3 | [`lab-4-3-contact-form`](lab-4-3-contact-form) | Contact and feedback endpoints with custom validation middleware, rate limiting, pagination, async JSON file storage and a browser UI |
 
----
+## Lab 4.1: `http` vs Express
 
-## 🧩 Lab 4.1 – Basic Server
+| Raw `http` server | Express server |
+|---|---|
+| ![](lab-4-1-basic-server/screenshots/http-server.png) | ![](lab-4-1-basic-server/screenshots/express-server.png) |
 
-### 📁 โครงสร้างโปรเจกต์
-```
-lab-4-1-basic-server/
-├── http-server.js
-├── express-server.js
-├── comparison.md
-└── screenshots/
-    ├── http-server.png
-    ├── express-server.png
-    ├── students.png
-    └── stats.png
-```
+Routes: `/students`, `/students/:id`, `/students/major/:major`, `/stats`, plus a JSON 404 for anything else.
 
-### 🧠 คำอธิบาย
-- สร้างเซิร์ฟเวอร์ 2 แบบคือ **HTTP Server** และ **Express Server**
-- มี route เช่น  
-  - `/students` – แสดงข้อมูลนักศึกษา  
-  - `/students/:id` – แสดงตาม ID  
-  - `/students/major/:major` – กรองตามสาขา  
-  - `/stats` – สรุปจำนวนตามสาขา  
-
-### ▶️ วิธีรัน
 ```bash
-npm install
-npm run start:http     # รัน HTTP Server (port 3000)
-npm run start:express  # รัน Express Server (port 3001)
+cd lab-4-1-basic-server && npm install
+npm run start:http        # :3000
+npm run start:express     # :3001
 ```
 
-### 🖼️ ผลลัพธ์การทำงาน
-| HTTP | EXPRESS |
-|:--:|:--:|
-| ![HTTP Server](./lab-4-1-basic-server/screenshots/http-server.png) | ![Express Server](./lab-4-1-basic-server/screenshots/express-server.png) |
-| ![Students](./lab-4-1-basic-server/screenshots/students.png) | ![Stats](./lab-4-1-basic-server/screenshots/stats.png) |
+## Lab 4.2: Food API
 
-### 📝 เกณฑ์การประเมิน
-- ✅ Server ทั้งสองทำงานได้ถูกต้อง  
-- ✅ Routes ทั้งหมดส่ง response ที่ถูกต้อง  
-- ✅ มีการจัดการ 404 error  
-- ✅ comparison.md อธิบายความแตกต่าง  
-- ✅ README.md อธิบายขั้นตอนครบถ้วน
+![Food API demo page](lab-4-2-food-api/screenshots/food-api-demo.png)
 
----
-
-## 🍜 Lab 4.2 – Food API
-
-### 📁 โครงสร้างโปรเจกต์
-```
-lab-4-2-food-api/
-├── server.js
-├── data/
-│   └── foods.json
-├── routes/
-│   └── foods.js
-├── middleware/
-│   └── logger.js
-├── public/
-│   └── index.html
-└── screenshots/
-    └── food-api-demo.png
-```
-
-### 🧠 คำอธิบาย
-- พัฒนา REST API สำหรับแสดงเมนูอาหารจาก `foods.json`
-- รองรับ query filter เช่น  
-  - `search`, `category`, `maxPrice`, `vegetarian`, `available`, `maxSpicy`
-- มี middleware logger แสดงข้อมูล request
-- หน้า `index.html` ใช้ fetch API เพื่อทดสอบการทำงาน
-
-### ▶️ วิธีรัน
 ```bash
-npm install
-npm run dev
-# เปิด http://localhost:3000
+cd lab-4-2-food-api && npm install
+npm start                 # http://localhost:3000
+npm test                  # starts the server and smoke-tests every endpoint
 ```
 
-### 🖼️ ผลลัพธ์การทำงาน
-![Food API Demo](./lab-4-2-food-api/screenshots/food-api-demo.png)
+| Endpoint | Description |
+|---|---|
+| `GET /api/foods?search=&category=&maxSpicy=&vegetarian=&available=&maxPrice=` | Search and filter |
+| `GET /api/foods/:id` · `/api/foods/category/:category` · `/api/foods/random/item` | Lookup |
+| `GET /api/stats` · `/api/docs` | Statistics and endpoint documentation |
 
-### 📝 เกณฑ์การประเมิน
-- ✅ Filtering ทำงานครบทุก parameter  
-- ✅ Logger middleware แสดงข้อมูล request  
-- ✅ Routes ครบและตอบ JSON ถูกต้อง  
-- ✅ หน้า HTML ทดสอบ API ใช้งานได้จริง  
-- ✅ มีเอกสาร API (`/api/docs`) ครบถ้วน
+## Lab 4.3: Contact form API
 
----
+![Contact and feedback forms](lab-4-3-contact-form/screenshots/contact-ui.png)
 
-## 💬 Lab 4.3 – Contact Form API
+- `POST /api/contact` and `POST /api/feedback`, validated (name length, email format, optional 9–10 digit phone number, rating 1–5) and returning every error at once
+- Rate limiting against spam submissions
+- `GET /api/contact?page=&limit=` with pagination; feedback statistics endpoint
+- `npm run clean` resets the stored data
 
-### 📁 โครงสร้างโปรเจกต์
-```
-lab-4-3-contact-form/
-├── server.js
-├── routes/
-│   ├── contact.js
-│   └── feedback.js
-├── data/
-│   └── submissions.json
-├── public/
-│   ├── index.html
-│   └── style.css
-└── screenshots/
-    ├── contact-ui.png
-    └── api-response.png
-```
-
-### 🧠 คำอธิบาย
-- สร้าง **API ฟอร์มติดต่อและระบบความคิดเห็น**
-- แยก routes สำหรับ contact และ feedback
-- เก็บข้อมูลใน JSON และส่งกลับด้วยสถานะ success
-- มีหน้าเว็บแสดงฟอร์มพร้อม feedback จากผู้ใช้
-
-### ▶️ วิธีรัน
 ```bash
-npm install
-npm run dev
-# เปิด http://localhost:3000
+cd lab-4-3-contact-form && npm install
+npm start                 # http://localhost:3000
 ```
 
-### 🖼️ ผลลัพธ์การทำงาน
-| Contact UI | API Response |
-|:--:|:--:|
-| ![Contact UI](./lab-4-3-contact-form/screenshots/contact-ui.png) | ![API Response](./lab-4-3-contact-form/screenshots/api-response.png) |
-
-### 📝 เกณฑ์การประเมิน
-- ✅ ฟอร์มติดต่อและฟอร์มความคิดเห็นส่งข้อมูลได้จริง  
-- ✅ แสดงข้อความยืนยันเมื่อส่งสำเร็จ  
-- ✅ API `/contacts`, `/feedbacks` บันทึกข้อมูลได้ถูกต้อง  
-- ✅ แสดงข้อมูลย้อนหลังผ่าน HTML ได้  
-- ✅ README.md อธิบายวิธีทดสอบครบถ้วน  
-
 ---
 
-## ✅ สรุปผลรวม
-| Lab | หัวข้อ | สถานะ |
-|:--:|:--|:--:|
-| 4.1 | Basic Server | ✅ ผ่านครบ |
-| 4.2 | Food API | ✅ ผ่านครบ |
-| 4.3 | Contact Form API | ✅ ผ่านครบ |
-
-**คะแนนรวม 100%** 🎯  
-ระบบทุกส่วนทำงานได้สมบูรณ์, API ตอบข้อมูลถูกต้อง, หน้าเว็บแสดงผลครบถ้วน  
-พร้อมส่งอาจารย์ได้ทันที 💪
-
----
-© 2025 – Tawan Thipkun | ENGSE203 Web Programming Labs
+**Author:** Tawan Tiphkun (ธาวัน ทิพคุณ), [@tawan230666](https://github.com/tawan230666), Software Engineering, RMUTL Chiang Mai
